@@ -1,0 +1,72 @@
+[gd_scene load_steps=13 format=3 uid="uid://bh2j2fryk5150"]
+
+[ext_resource type="Texture2D" uid="uid://udpx1eegqeug" path="res://textures/world/black.png" id="1_k0juu"]
+[ext_resource type="Texture2D" uid="uid://tnjnhtt618it" path="res://textures/world/orange.png" id="2_71j4m"]
+[ext_resource type="Texture2D" uid="uid://bsirct4enomau" path="res://textures/world/green.png" id="3_qfnet"]
+[ext_resource type="Texture2D" uid="uid://b87ashfeby6am" path="res://textures/world/purple.png" id="4_i7141"]
+[ext_resource type="PackedScene" uid="uid://b5kqaa0olp5kd" path="res://scenes/player.tscn" id="5_71j4m"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_4mrxx"]
+sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+ground_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+
+[sub_resource type="Sky" id="Sky_7r4gi"]
+sky_material = SubResource("ProceduralSkyMaterial_4mrxx")
+
+[sub_resource type="Environment" id="Environment_w7kh3"]
+background_mode = 2
+background_energy_multiplier = 0.6
+sky = SubResource("Sky_7r4gi")
+tonemap_mode = 2
+sdfgi_enabled = true
+glow_enabled = true
+fog_enabled = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_4mrxx"]
+albedo_texture = ExtResource("1_k0juu")
+uv1_triplanar = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_7r4gi"]
+albedo_texture = ExtResource("2_71j4m")
+uv1_triplanar = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_w7kh3"]
+albedo_texture = ExtResource("3_qfnet")
+uv1_triplanar = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_e3hyu"]
+albedo_texture = ExtResource("4_i7141")
+uv1_triplanar = true
+
+[node name="world" type="Node3D"]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_w7kh3")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545, -0.50000006, 0.75, -0.43301266, -8.947784, 0, 0)
+shadow_enabled = true
+
+[node name="floor" type="CSGBox3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1, 0)
+material_override = SubResource("StandardMaterial3D_4mrxx")
+use_collision = true
+size = Vector3(1000, 1, 1000)
+
+[node name="box1" type="CSGBox3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.904732, 0.52762794, -4.6448407)
+material_override = SubResource("StandardMaterial3D_7r4gi")
+use_collision = true
+size = Vector3(2, 2, 2)
+
+[node name="box2" type="CSGBox3D" parent="."]
+material_override = SubResource("StandardMaterial3D_w7kh3")
+use_collision = true
+
+[node name="box" type="CSGBox3D" parent="."]
+transform = Transform3D(3.4414523, 0, 0, 0, 3.4414523, 0, 0, 0, 3.4414523, 0, 1.2, -11.028791)
+material_override = SubResource("StandardMaterial3D_e3hyu")
+use_collision = true
+
+[node name="Player" parent="." instance=ExtResource("5_71j4m")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.9788303, -0.49810207, -1.129962)
